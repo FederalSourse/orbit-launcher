@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https: http:; font-src 'self' data:; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Orbit Launcher</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#view">Перейти к содержимому</a>
+  <div class="app" id="app">
+    <div class="titlebar" id="titlebar">
+      <div class="titlebar-drag" aria-hidden="true"></div>
+      <div class="window-controls">
+        <button type="button" class="win-btn" data-action="win-min" aria-label="Свернуть окно" title="Свернуть">
+          <span class="mi" aria-hidden="true">&#xE921;</span>
+        </button>
+        <button type="button" class="win-btn" data-action="win-max" aria-label="Развернуть окно" title="Развернуть">
+          <span class="mi" id="win-max-glyph" aria-hidden="true">&#xE922;</span>
+        </button>
+        <button type="button" class="win-btn win-close" data-action="win-close" aria-label="Закрыть окно" title="Закрыть">
+          <span class="mi" aria-hidden="true">&#xE8BB;</span>
+        </button>
+      </div>
+    </div>
+
+    <aside class="sidebar" aria-label="Навигация">
+      <div class="brand">
+        <div class="brand-mark" id="brand-mark"></div>
+        <div class="brand-text">
+          <span class="brand-name">ORBIT</span>
+          <span class="brand-sub">Игровой лаунчер</span>
+        </div>
+      </div>
+
+      <nav class="nav" id="nav" aria-label="Разделы">
+        <button type="button" class="nav-item" data-action="nav" data-view="library">
+          <span class="nav-icon mi" aria-hidden="true">&#xE8F1;</span>
+          <span class="nav-label">Библиотека</span>
+          <span class="nav-count" id="nav-count-library"></span>
+        </button>
+        <button type="button" class="nav-item" data-action="nav" data-view="catalog">
+          <span class="nav-icon mi" aria-hidden="true">&#xE719;</span>
+          <span class="nav-label">Магазин</span>
+          <span class="nav-count" id="nav-count-catalog"></span>
+        </button>
+        <button type="button" class="nav-item" data-action="nav" data-view="downloads">
+          <span class="nav-icon mi" aria-hidden="true">&#xE896;</span>
+          <span class="nav-label">Загрузки</span>
+          <span class="nav-count nav-count-active" id="nav-count-downloads"></span>
+        </button>
+        <div class="nav-divider" role="separator"></div>
+        <button type="button" class="nav-item" data-action="nav" data-view="profile">
+          <span class="nav-icon mi" aria-hidden="true">&#xE77B;</span>
+          <span class="nav-label">Профиль</span>
+        </button>
+        <button type="button" class="nav-item" data-action="nav" data-view="settings">
+          <span class="nav-icon mi" aria-hidden="true">&#xE713;</span>
+          <span class="nav-label">Настройки</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-spacer"></div>
+
+      <button type="button" class="sidebar-profile" id="sidebar-profile" data-action="nav" data-view="profile" aria-label="Открыть профиль">
+        <span class="avatar" id="profile-avatar" aria-hidden="true">И</span>
+        <span class="profile-text">
+          <span class="profile-name" id="profile-name">Игрок</span>
+          <span class="profile-sub" id="profile-sub">0 ГБ занято</span>
+        </span>
+      </button>
+    </aside>
+
+    <main class="main" id="main">
+      <header class="topbar" id="topbar">
+        <div class="topbar-heading">
+          <h1 class="page-title" id="page-title">Библиотека</h1>
+          <p class="page-sub" id="page-sub">Ваши игры в одном месте</p>
+        </div>
+        <div class="topbar-tools">
+          <div class="search-wrap" id="search-wrap">
+            <label class="search" for="search">
+              <span class="mi search-icon" aria-hidden="true">&#xE721;</span>
+              <input id="search" type="search" name="search" autocomplete="off" spellcheck="false" placeholder="Поиск игр…" aria-label="Поиск игр" role="combobox" aria-expanded="false" aria-controls="search-suggest" aria-autocomplete="list" />
+              <button type="button" class="search-clear" id="search-clear" data-action="clear-search" aria-label="Очистить поиск" hidden>
+                <span class="mi" aria-hidden="true">&#xE711;</span>
+              </button>
+            </label>
+            <div class="suggest" id="search-suggest" role="listbox" aria-label="Подсказки поиска" hidden></div>
+          </div>
+          <div class="topbar-actions" id="topbar-actions"></div>
+        </div>
+      </header>
+      <div class="view" id="view" tabindex="-1"></div>
+    </main>
+  </div>
+
+  <div class="toasts" id="toasts" role="status" aria-live="polite" aria-atomic="false"></div>
+  <div id="modal-root"></div>
+
+  <script src="icons.js"></script>
+  <script src="app.js"></script>
+  <script src="gamepad.js"></script>
+</body>
+</html>

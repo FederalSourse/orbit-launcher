@@ -1,0 +1,77 @@
+{
+  "name": "orbit-launcher",
+  "productName": "Orbit Launcher",
+  "version": "2.0.0",
+  "description": "Orbit Launcher — консольный игровой лаунчер для Windows: библиотека установленных игр, открытый каталог и загрузки.",
+  "main": "src/main/main.js",
+  "author": "Orbit Launcher",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "test": "node --test tests/*.test.js",
+    "pack": "electron-builder --win portable --x64",
+    "pack:installer": "electron-builder --win nsis --x64",
+    "pack:all": "electron-builder --win --x64",
+    "dir": "electron-builder --win dir --x64"
+  },
+  "dependencies": {
+    "yauzl": "3.2.0"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "com.orbit.launcher",
+    "productName": "Orbit Launcher",
+    "copyright": "Orbit Launcher",
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "assets"
+    },
+    "asar": true,
+    "compression": "normal",
+    "npmRebuild": false,
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.ico",
+      "artifactName": "Orbit-Launcher-${version}-portable.${ext}",
+      "requestedExecutionLevel": "asInvoker"
+    },
+    "portable": {
+      "artifactName": "Orbit-Launcher-${version}-portable.${ext}",
+      "unicode": true
+    },
+    "nsis": {
+      "artifactName": "Orbit-Launcher-Setup-${version}.${ext}",
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Orbit Launcher",
+      "uninstallDisplayName": "Orbit Launcher ${version}",
+      "deleteAppDataOnUninstall": false
+    }
+  }
+}

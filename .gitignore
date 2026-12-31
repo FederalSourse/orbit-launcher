@@ -1,0 +1,10 @@
+# Зависимости и сборки
+node_modules/
+dist/
+*.log
+
+# Служебные файлы Windows и драйверов
+NVIDIA Corporation/
+*.lnk
+Thumbs.db
+desktop.ini
